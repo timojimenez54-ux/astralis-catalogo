@@ -807,7 +807,7 @@ if(window.XM){(function(){
   </div>
 </section>
 <section class="band wrap" id="factura">
-  <div class="sh reveal"><div><h2 class="disp">Tu factura</h2><p>Aquí queda todo lo que elegiste. Toca el botón y llega directo a nuestro WhatsApp.</p></div></div>
+  <div class="sh reveal"><div><h2 class="disp">Tu factura</h2><p>Aquí queda todo lo que elegiste. Toca el botón, se copia la imagen de tu factura y la pegas en nuestro chat de WhatsApp.</p></div></div>
   <div class="reveal" id="inv"></div>
 </section>
 <div class="drip" aria-hidden="true"></div>
@@ -1158,9 +1158,9 @@ function invHTML(){const sub=bag.reduce((a,b)=>a+val(byId(b.id))*b.n,0),n=bag.re
  ${bag.map((b,i)=>{const p=byId(b.id);return `<tr><td class="pzc"><div class="pz"><img src="${th(p.id)}" alt=""><div><b>${esc(p.name)}</b><br><small style="color:var(--mu)">${p.price==null?"Precio: consultar":fmt(p.price)+" c/u"}</small> <button class="rm" data-irm="${i}">Quitar</button></div></div></td><td class="tl">${esc(szl(b))}</td><td><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Menos">−</button><b>${b.n}</b><button data-q="${i}" data-d="1" aria-label="Más">+</button></div></td><td class="num"><b>${p.price==null?"Consultar":fmt(p.price*b.n)}</b></td></tr>`}).join("")}</tbody></table>
  <div class="isum"><div><span>Productos</span><span>${n}</span></div><div class="t"><span class="mono">TOTAL</span><b>${fmt(sub)}</b></div>${pend?`<div class="pend">Los productos en "Consultar" no se suman; te confirmamos el precio por WhatsApp.</div>`:""}</div>
  <div class="cust cdat"><div class="full ctl">Datos para la entrega</div><label>Nombre completo<input data-cf="nombre" autocomplete="name" placeholder="Ej.: Juan Pérez" value="${esc(cust.nombre)}"></label><label>Teléfono / WhatsApp<input data-cf="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: 300 123 4567" value="${esc(cust.cel)}"></label><label class="full">Dirección de entrega<input data-cf="dir" autocomplete="street-address" placeholder="Calle, número, barrio y ciudad" value="${esc(cust.dir)}"></label><small class="full">Quedan guardados en este celular para tu próximo pedido.</small></div>
- <div class="iacts"><a class="btn" href="https://www.instagram.com/astralis_.co?evlk=MWg4d3F1Y3JqajY4Yg==" target="_blank" rel="noopener" data-igf><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Seguir en Instagram</a><button class="btn w" data-wimg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Enviar factura por WhatsApp</button></div>`
+ <div class="iacts"><a class="btn" href="https://www.instagram.com/astralis_.co?evlk=MWg4d3F1Y3JqajY4Yg==" target="_blank" rel="noopener" data-igf><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Seguir en Instagram</a><button class="btn w" data-wimg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Copiar factura para WhatsApp</button></div>`
  :`<div class="empty" style="margin-top:10px"><img src="brand/star.png" alt=""><p>Aún no has elegido productos. Agrégalos desde el catálogo y aparecen aquí.</p><button class="btn w" data-go="catalogo">Ir al catálogo</button></div>`)+
- `<div class="ifoot"><span>Gracias por comprar en Astralis. Precios en pesos colombianos.<br>Un toque y tu factura llega a nuestro WhatsApp; te confirmamos tallas y entrega.</span><img src="brand/badge.png" alt=""></div></div>`}
+ `<div class="ifoot"><span>Gracias por comprar en Astralis. Precios en pesos colombianos.<br>Copia tu factura y pégala en nuestro WhatsApp; te confirmamos tallas y entrega.</span><img src="brand/badge.png" alt=""></div></div>`}
 function invR(){const el=$("#inv");if(el)el.innerHTML=invHTML()}
 function invText(){const sub=bag.reduce((a,b)=>a+val(byId(b.id))*b.n,0),pend=bag.some(b=>byId(b.id).price==null);
  return [`*ASTRALIS CO. · FACTURA DE PEDIDO*`,`N.° ${invNo}`,`Fecha: ${fecha()}`,``,`*Cliente*`,`Nombre: ${cust.nombre.trim()||"—"}`,`Teléfono: ${cust.cel.trim()||"—"}`,`Dirección: ${cust.dir.trim()||"—"}`,``,`*Productos*`,
@@ -1258,7 +1258,8 @@ document.body.classList.toggle("vec",view==="vec");$$("[data-view]").forEach(b=>
  const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
  const wrapT=(c,t,maxW,maxL)=>{const L=[];let s="";String(t).split(" ").forEach(x=>{const n=s?s+" "+x:x;if(c.measureText(n).width>maxW&&s){L.push(s);s=x}else s=n});if(s)L.push(s);if(L.length>maxL){L.length=maxL;let l=L[maxL-1];while(l.length&&c.measureText(l+"…").width>maxW)l=l.slice(0,-1);L[maxL-1]=l+"…"}return L};
  const IMG={key:null,blob:null,job:null};
- const imgKey=()=>JSON.stringify(bag)+(window.XM?1:0)+invNo+JSON.stringify([cust.nombre,cust.cel,cust.dir]);
+ const gift=()=>{const g=window.xGift&&window.xGift();return g&&g.on?{msg:String(g.msg||"").trim()}:null};
+ const imgKey=()=>JSON.stringify(bag)+(window.XM?1:0)+invNo+JSON.stringify([cust.nombre,cust.cel,cust.dir,gift()]);
  document.head.insertAdjacentHTML("beforeend","<style>.inv .cdat{margin:22px 0 4px;padding-top:18px;border-top:1.5px dashed #cfcfcf}.inv .cdat .ctl{font:24px Anton,Impact,sans-serif;color:#0a0a0a}.inv .cdat label{color:#555;font:600 13px Inter,system-ui,sans-serif}.inv .cdat input{background:#fff;color:#0a0a0a;border-color:#cfcfcf}.inv .cdat input:focus{border-color:#0a0a0a}.inv .cdat input.bad{border-color:#d32f2f;box-shadow:0 0 0 3px #d32f2f22}.inv .cdat small{color:#6b6b6b;font-size:13px}#bag .inv .cdat{grid-template-columns:1fr}</style>");
  document.addEventListener("input",e=>{const t=e.target,k=t.dataset&&t.dataset.cf;if(!k)return;cust[k]=t.value;store.set("cust",cust);t.classList.remove("bad");$$(`[data-cf="${k}"]`).forEach(x=>{if(x!==t)x.value=t.value});queueImg()});
  function custOk(btn){const box=(btn.closest(".inv")||document).querySelector(".cdat");if(!box)return true;let first=null;
@@ -1270,7 +1271,8 @@ document.body.classList.toggle("vec",view==="vec");$$("[data-view]").forEach(b=>
   const W=1080,PAD=64,HEAD=300,RH=214,TW=148,TH=180,FOOT=130,pend=items.some(x=>x.p.price==null);
   const sub=items.reduce((a,x)=>a+val(x.p)*x.b.n,0),n=items.reduce((a,x)=>a+x.b.n,0);
   const mc=document.createElement("canvas").getContext("2d");mc.font="400 26px Inter, system-ui, sans-serif";const aL=wrapT(mc,"Dirección: "+(cust.dir.trim()||"—"),W-PAD*2,3),CUSTH=150+aL.length*34;
-  const H=HEAD+30+CUSTH+items.length*RH+40+160+(pend?70:0)+40+FOOT;
+  const gf=gift(),gL=gf&&gf.msg?wrapT(mc,"Mensaje: “"+gf.msg.replace(/\s+/g," ")+"”",W-PAD*2-48,6):[],GH=gf?88+gL.length*34:0;
+  const H=HEAD+30+CUSTH+items.length*RH+40+160+(pend?70:0)+(gf?GH+24:0)+40+FOOT;
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
   const [logo,...thumbs]=await Promise.all([ldImg("brand/logo.png"),...items.map(x=>ldImg(itemImg(x.b)))]);
   c.fillStyle="#fff";c.fillRect(0,0,W,H);c.fillStyle="#060606";c.fillRect(0,0,W,HEAD);
@@ -1296,22 +1298,24 @@ document.body.classList.toggle("vec",view==="vec");$$("[data-view]").forEach(b=>
   y+=40;c.textAlign="left";c.fillStyle="#6b6b6b";c.font="400 24px 'Space Mono', monospace";c.fillText("PRODUCTOS: "+n,PAD,y+20);c.fillText("TOTAL",PAD,y+110);
   c.textAlign="right";c.fillStyle="#0a0a0a";c.font="110px Anton, Impact, sans-serif";c.fillText(fmt(sub),W-PAD,y+120);y+=160;
   if(pend){c.textAlign="left";c.font="400 22px Inter, system-ui, sans-serif";c.fillStyle="#6b6b6b";wrapT(c,"Los productos con precio por consultar no se suman; Astralis te confirma el precio por WhatsApp.",W-PAD*2,2).forEach((l,k)=>c.fillText(l,PAD,y+20+k*30));y+=70}
+  if(gf){rr(c,PAD,y+12,W-PAD*2,GH,18);c.fillStyle="#f3f3f3";c.fill();c.textAlign="left";c.fillStyle="#0a0a0a";c.font="600 30px Inter, system-ui, sans-serif";c.fillText("Es para regalo",PAD+24,y+66);c.font="400 26px Inter, system-ui, sans-serif";c.fillStyle="#333";gL.forEach((l,k)=>c.fillText(l,PAD+24,y+106+k*34));y+=GH+24}
   c.fillStyle="#060606";c.fillRect(0,H-FOOT,W,FOOT);c.fillStyle="#fff";c.textAlign="left";c.font="34px Anton, Impact, sans-serif";c.fillText("ASTRALIS CO. · BRILLA A TU MANERA",PAD,H-FOOT+58);
   c.font="400 22px 'Space Mono', monospace";c.fillStyle="#b5b5b5";c.fillText("WhatsApp +57 312 833 1332 · Precios en pesos colombianos",PAD,H-FOOT+96);
   return await new Promise(r=>{try{cv.toBlob(b=>r(b),"image/png")}catch(_){r(null)}})}
  function makeImg(){const k=imgKey();if(IMG.key===k&&(IMG.blob||IMG.job))return IMG.job||Promise.resolve(IMG.blob);
   IMG.key=k;IMG.blob=null;bag.forEach(b=>loadGX(b.id));IMG.job=draw().then(b=>{if(IMG.key===k){IMG.blob=b;IMG.job=null}return b}).catch(()=>{IMG.job=null;return null});return IMG.job}
  let qt2;const queueImg=()=>{clearTimeout(qt2);if(!bag.length)return;qt2=setTimeout(makeImg,600)};
- const _invR=invR;invR=function(){_invR();queueImg()};addEventListener("gx",()=>{IMG.key=null;queueImg()});addEventListener("nt",()=>{IMG.key=null;queueImg()});
+ const _invR=invR;invR=function(){_invR();queueImg()};addEventListener("gx",()=>{IMG.key=null;queueImg()});addEventListener("nt",()=>{IMG.key=null;queueImg()});addEventListener("xgift",queueImg);
  const toURL=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});
- const copyImg=async b=>{try{if(b&&window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({"image/png":b})]);return true}}catch(_){}return false};
+ /* recibe la imagen o su promesa: el portapapeles se pide en el mismo toque, aunque la imagen aún se esté creando (iPhone lo exige) */
+ const copyImg=async b=>{try{if(b&&window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){const d=Promise.resolve(b).then(x=>{if(!x)throw new Error("sin imagen");return x});d.catch(()=>{});await navigator.clipboard.write([new ClipboardItem({"image/png":d})]);return true}}catch(_){}return false};
  document.body.insertAdjacentHTML("beforeend",`<div class="ov" id="ovImg"><div class="sheet" style="max-width:560px" role="dialog" aria-modal="true" aria-labelledby="imt"><button class="close" data-x aria-label="Cerrar">✕</button><div class="imbox"><h2 class="disp" id="imt">Tu factura en imagen</h2><p id="imst"></p><img id="imgp" alt="Imagen de la factura de tu pedido"><ol id="imsteps"></ol><button class="btn w" id="imcp">Copiar imagen de la factura</button><a class="btn" id="imwa" target="_blank" rel="noopener">Abrir chat de Astralis</a></div></div></div>`);
- {const st=document.createElement("style");st.textContent="#ovImg .imbox{padding:28px 22px 26px}#ovImg h2{margin:0 0 8px;font-size:clamp(28px,6vw,38px)}#ovImg p{color:#cfcfcf;margin:0 0 12px}#ovImg #imgp{width:100%;max-height:52vh;object-fit:contain;border-radius:12px;background:#fff;margin:0 0 14px;-webkit-touch-callout:default;user-select:auto}#ovImg #imgp[hidden]{display:none}#ovImg ol{margin:0 0 16px;padding-left:20px;line-height:1.5}#ovImg .btn{width:100%;margin-top:10px}.inv [data-wimg]:disabled{opacity:.6;cursor:progress}";document.head.append(st)}
+ {const st=document.createElement("style");st.textContent="#ovImg .imbox{padding:28px 22px 26px}#ovImg h2{margin:0 0 8px;font-size:clamp(28px,6vw,38px)}#ovImg p{color:#cfcfcf;margin:0 0 12px}#ovImg #imgp{width:100%;max-height:34vh;object-fit:contain;border-radius:12px;background:#fff;margin:0 0 14px;-webkit-touch-callout:default;user-select:auto}#ovImg #imgp[hidden]{display:none}#ovImg ol{margin:0 0 16px;padding-left:20px;line-height:1.5}#ovImg .btn{width:100%;margin-top:10px}.inv [data-wimg]:disabled{opacity:.6;cursor:progress}";document.head.append(st)}
  $("#ovImg").addEventListener("click",e=>{if(e.target.id==="ovImg"||e.target.closest("[data-x]"))closeAll()});
  let hasImg=false,tried=false;
  function imState(copied){const cp=$("#imcp");cp.hidden=!hasImg;cp.textContent=copied?"✓ Imagen copiada":tried?"Intentar copiar otra vez":"Copiar imagen de la factura";
   /* con la imagen copiada el chat abre vacío: solo pegar y enviar. Sin imagen, va el pedido escrito */
-  $("#imwa").href=copied?"https://wa.me/"+WA:wa(invText());$("#imwa").className=copied?"btn w":"btn";cp.className=copied?"btn":"btn w";
+  $("#imwa").href=copied?"https://wa.me/"+WA:wa(invText());$("#imwa").className=copied?"btn w":"btn";cp.className=copied?"btn":"btn w";copied?cp.before($("#imwa")):cp.after($("#imwa"));
   const paste=MOB?"En el chat, mantén presionado el campo de mensaje y toca <b>Pegar</b>.":"En el chat, pega la imagen con <b>Ctrl+V</b> (<b>⌘+V</b> en Mac).";
   $("#imst").textContent=!hasImg?"No pudimos crear la imagen en este dispositivo. El detalle del pedido va escrito en el chat.":copied?"La imagen de tu factura ya está copiada. Solo falta pegarla y enviarla.":tried?"Tu celular no dejó copiar la imagen automáticamente. Guárdala así:":"Tu factura está lista. Envíala así:";
   const S=!hasImg?["Toca <b>Abrir chat de Astralis</b>.","El pedido ya va escrito: toca enviar."]:copied?["Toca <b>Abrir chat de Astralis</b>.",paste,"Toca enviar y listo."]:tried?[MOB?"Mantén presionada la imagen y toca <b>Copiar</b> (o <b>Guardar imagen</b>).":"Haz clic derecho en la imagen y elige <b>Copiar imagen</b>.","Toca <b>Abrir chat de Astralis</b>: el detalle del pedido ya va escrito.",MOB?"Pega la imagen (o adjúntala desde tu galería con el clip) y envía.":paste]:["Toca <b>Copiar imagen de la factura</b>.","Toca <b>Abrir chat de Astralis</b>.",paste+" Envía."];
@@ -1320,12 +1324,9 @@ document.body.classList.toggle("vec",view==="vec");$$("[data-view]").forEach(b=>
  async function showImg(blob,copied){const url=blob?await toURL(blob):null,im=$("#imgp");im.hidden=!url;if(url)im.src=url;hasImg=!!url;tried=copied;imState(copied);openOv("#ovImg");if(copied)toast("Imagen copiada: pégala en el chat de Astralis")}
  document.addEventListener("click",async e=>{const t=e.target.closest("[data-wimg]");if(!t||!bag.length)return;e.preventDefault();if(!custOk(t))return;
   const r=t.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,14);
-  let blob=IMG.key===imgKey()?IMG.blob:null;if(!blob){t.disabled=true;toast("Preparando la imagen de tu factura");blob=await makeImg();t.disabled=false}
-  let cp=null;
-  if(blob){const file=new File([blob],"Factura-Astralis-"+invNo+".png",{type:"image/png"});let sh=false;try{sh=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(_){}
-   if(sh){try{await navigator.share({files:[file],text:invText()});toast("Elige el chat de Astralis y envía");return}catch(err){if(err&&err.name==="AbortError")return}}
-   else cp=copyImg(blob)}/* se copia en el mismo toque: así el celular lo permite */
-  const copied=cp?await cp:false;showImg(blob,copied)});
+  /* solo se copia la imagen; el chat se abre desde el panel */
+  const job=makeImg(),cp=copyImg(IMG.blob||job);if(!IMG.blob){t.disabled=true;toast("Preparando la imagen de tu factura")}
+  const blob=await job,copied=await cp;t.disabled=false;showImg(blob,copied)});
 }
 render();invR();
 
@@ -1387,16 +1388,16 @@ render();invR();
   s.animate([{transform:"translate(0,0) scale(.4)",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+18}px) scale(1) rotate(${180+Math.random()*180}deg)`,opacity:0}],{duration:750+Math.random()*300,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=()=>s.remove();setTimeout(()=>s.remove(),1200)}};
 
  /* factura: Pedido de Navidad + "Es para regalo" */
- const G=Object.assign({on:false,msg:""},store.get("xgift",{}));
- const giftHTML=()=>`<div class="xgift"><label class="xsw"><input type="checkbox" data-xgift${G.on?" checked":""}><span class="tr" aria-hidden="true"></span><span>Es para regalo<small>Lo anotamos en tu pedido de WhatsApp.</small></span></label><div class="xmsg"${G.on?"":" hidden"}><label>Mensaje de regalo (opcional)<textarea data-xmsg maxlength="180" rows="2" placeholder="Ej.: Feliz Navidad, con cariño">${esc(G.msg)}</textarea></label></div></div>`;
+ const G=Object.assign({on:false,msg:""},store.get("xgift",{}));window.xGift=()=>G;const gCh=()=>dispatchEvent(new Event("xgift"));
+ const giftHTML=()=>`<div class="xgift"><label class="xsw"><input type="checkbox" data-xgift${G.on?" checked":""}><span class="tr" aria-hidden="true"></span><span>Es para regalo<small>Lo anotamos en la imagen de tu factura.</small></span></label><div class="xmsg"${G.on?"":" hidden"}><label>Mensaje de regalo (opcional)<textarea data-xmsg maxlength="180" rows="2" placeholder="Ej.: Feliz Navidad, con cariño">${esc(G.msg)}</textarea></label></div></div>`;
  const _ih=invHTML;invHTML=function(){let h=_ih().replace('<h2 class="disp">Factura de pedido</h2>','<h2 class="disp">Pedido de Navidad</h2>').replace('<div class="inv">','<div class="inv">'+xGar(m?4:7,3,"sm",0));
   return bag.length?h.replace('<div class="iacts">',giftHTML()+'<div class="iacts">'):h};
  const _it=invText;invText=function(){let s=_it().replace("FACTURA DE PEDIDO","PEDIDO DE NAVIDAD");if(!G.on)return s;
   const L=s.split("\n"),k=L.findIndex(l=>l.startsWith("*TOTAL"));L.splice(k<0?L.length:k,0,"*🎁 Es para regalo*",...(G.msg.trim()?[`Mensaje: "${G.msg.trim()}"`]:[]),"");return L.join("\n")};
  invR();
- document.addEventListener("change",e=>{const t=e.target;if(!t.matches("[data-xgift]"))return;G.on=t.checked;store.set("xgift",G);$$("[data-xgift]").forEach(c=>c.checked=G.on);$$(".xmsg").forEach(x=>x.hidden=!G.on);
+ document.addEventListener("change",e=>{const t=e.target;if(!t.matches("[data-xgift]"))return;G.on=t.checked;store.set("xgift",G);gCh();$$("[data-xgift]").forEach(c=>c.checked=G.on);$$(".xmsg").forEach(x=>x.hidden=!G.on);
   if(G.on){const r=t.closest(".xsw").getBoundingClientRect();burst(r.left+23,r.top+r.height/2,8)}});
- document.addEventListener("input",e=>{const t=e.target;if(!t.matches("[data-xmsg]"))return;G.msg=t.value;store.set("xgift",G);$$("[data-xmsg]").forEach(x=>{if(x!==t)x.value=G.msg})});
+ document.addEventListener("input",e=>{const t=e.target;if(!t.matches("[data-xmsg]"))return;G.msg=t.value;store.set("xgift",G);gCh();$$("[data-xmsg]").forEach(x=>{if(x!==t)x.value=G.msg})});
 
  /* botones del hero */
  document.addEventListener("click",e=>{const b=e.target.closest("[data-xgo]");if(!b)return;const el=document.getElementById(b.dataset.xgo);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-62,behavior:RM?"auto":"smooth"})});
